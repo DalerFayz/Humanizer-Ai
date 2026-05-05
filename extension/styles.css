@@ -1,0 +1,367 @@
+:root {
+  --humanizer-z-button: 2147483646;
+  --humanizer-z-modal: 2147483645;
+  --humanizer-bg-0: #151618;
+  --humanizer-bg-1: #1b1d20;
+  --humanizer-bg-2: #23262b;
+  --humanizer-bg-3: #2b3037;
+  --humanizer-border-0: #3b4048;
+  --humanizer-border-1: #4a515d;
+  --humanizer-text-0: #f2f5f8;
+  --humanizer-text-1: #c8ced8;
+  --humanizer-text-2: #9aa2ae;
+  --humanizer-success: #57d38f;
+  --humanizer-danger: #ff8f8f;
+  --humanizer-font-ui: "Sora", "Plus Jakarta Sans", "Inter", "Segoe UI Variable Text", "Segoe UI", "SF Pro Display", -apple-system, BlinkMacSystemFont, sans-serif;
+  --humanizer-font-title: "Space Grotesk", "Sora", "Inter", "Segoe UI Variable Text", "Segoe UI", sans-serif;
+}
+
+html.humanizer-ai-scroll-lock {
+  overflow: hidden !important;
+}
+
+.humanizer-ai-button {
+  position: absolute;
+  z-index: var(--humanizer-z-button);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border: 1px solid var(--humanizer-border-1);
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, #31363f 0%, #252a31 100%);
+  color: var(--humanizer-text-0);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  font: 700 14px/1.1 var(--humanizer-font-ui);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(6px) scale(0.985);
+  transition:
+    opacity 0.16s ease,
+    transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.humanizer-ai-button.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.humanizer-ai-button:hover {
+  transform: translateY(-1px) scale(1.01);
+  border-color: #5f6775;
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.humanizer-ai-button:disabled {
+  opacity: 0.74;
+  cursor: wait;
+}
+
+.humanizer-ai-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--humanizer-z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(9, 10, 12, 0.52);
+  backdrop-filter: blur(8px) saturate(115%);
+  -webkit-backdrop-filter: blur(8px) saturate(115%);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.humanizer-ai-popup-backdrop.is-visible {
+  opacity: 1;
+}
+
+.humanizer-ai-popup-backdrop.is-closing {
+  opacity: 0;
+}
+
+.humanizer-ai-popup {
+  width: min(860px, 100%);
+  max-height: 86vh;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--humanizer-border-0);
+  background:
+    radial-gradient(1300px 320px at 7% -22%, rgba(119, 129, 148, 0.2), transparent 44%),
+    linear-gradient(180deg, var(--humanizer-bg-1) 0%, var(--humanizer-bg-0) 100%);
+  color: var(--humanizer-text-0);
+  box-shadow:
+    0 32px 90px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  font: 500 14px/1.58 var(--humanizer-font-ui);
+  transform: translateY(16px) scale(0.985);
+  opacity: 0;
+  transition:
+    transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.2s ease;
+  will-change: transform, opacity;
+}
+
+.humanizer-ai-popup.is-visible {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.humanizer-ai-popup.is-closing {
+  transform: translateY(8px) scale(0.994);
+  opacity: 0;
+  transition-duration: 0.13s;
+}
+
+.humanizer-ai-popup-body {
+  max-height: calc(86vh - 88px);
+  overflow: auto;
+  padding-right: 6px;
+  scrollbar-gutter: stable;
+}
+
+.humanizer-ai-popup-body::-webkit-scrollbar {
+  width: 10px;
+}
+
+.humanizer-ai-popup-body::-webkit-scrollbar-thumb {
+  background: #5f6672;
+  border-radius: 999px;
+}
+
+.humanizer-ai-popup-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.humanizer-ai-popup-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.humanizer-ai-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.humanizer-ai-popup-title {
+  margin: 0;
+  color: var(--humanizer-text-0);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  font-family: var(--humanizer-font-title);
+}
+
+.humanizer-ai-popup-subtitle {
+  margin: 0;
+  color: var(--humanizer-text-2);
+  font-size: 12px;
+  letter-spacing: 0.2px;
+}
+
+.humanizer-ai-popup-hint {
+  margin: 4px 0 0;
+  color: var(--humanizer-text-2);
+  font-size: 12px;
+  text-align: right;
+}
+
+.humanizer-ai-popup-status-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--humanizer-border-0);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.humanizer-ai-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8b95a4;
+  box-shadow: 0 0 0 rgba(139, 149, 164, 0.5);
+}
+
+.humanizer-ai-status-dot.is-loading {
+  background: #8fb8ff;
+  animation: humanizer-dot-pulse 0.95s ease-in-out infinite;
+}
+
+.humanizer-ai-status-dot.is-success {
+  background: var(--humanizer-success);
+}
+
+.humanizer-ai-status-dot.is-error {
+  background: var(--humanizer-danger);
+}
+
+.humanizer-ai-popup-status {
+  margin: 0;
+  color: var(--humanizer-text-1);
+  font-size: 12px;
+}
+
+.humanizer-ai-popup-label {
+  margin: 14px 0 6px;
+  font-weight: 700;
+  color: var(--humanizer-text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.45px;
+  font-size: 11px;
+}
+
+.humanizer-ai-popup-result {
+  border-radius: 14px;
+  padding: 14px;
+  border: 1px solid var(--humanizer-border-0);
+  white-space: pre-wrap;
+  word-break: break-word;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.humanizer-ai-popup-result {
+  background: #1e252d;
+  color: var(--humanizer-text-0);
+  border-color: #465261;
+  position: relative;
+  overflow: hidden;
+}
+
+.humanizer-ai-popup-result.is-loading {
+  color: var(--humanizer-text-1);
+  font-style: italic;
+}
+
+.humanizer-ai-popup-result.is-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.06) 45%, transparent 70%);
+  transform: translateX(-120%);
+  animation: humanizer-shimmer 1.15s linear infinite;
+}
+
+.humanizer-ai-popup-result.is-live-writing::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 7px;
+  height: 16px;
+  border-radius: 2px;
+  background: #9ac4ff;
+  animation: humanizer-caret-blink 0.75s step-end infinite;
+}
+
+.humanizer-ai-popup-result.is-error {
+  color: #ffd2cf;
+  border-color: #7d3a3a;
+  background: #2a1f21;
+}
+
+.humanizer-ai-popup.is-visible .humanizer-ai-popup-header {
+  animation: humanizer-fade-up 0.24s ease both;
+}
+
+.humanizer-ai-popup.is-visible .humanizer-ai-popup-status-row {
+  animation: humanizer-fade-up 0.26s ease both;
+  animation-delay: 0.03s;
+}
+
+.humanizer-ai-popup.is-visible .humanizer-ai-popup-result {
+  animation: humanizer-fade-up 0.3s ease both;
+  animation-delay: 0.06s;
+}
+
+@keyframes humanizer-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes humanizer-dot-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(143, 184, 255, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(143, 184, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(143, 184, 255, 0);
+  }
+}
+
+@keyframes humanizer-shimmer {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes humanizer-caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .humanizer-ai-popup {
+    width: 100%;
+    max-height: 92vh;
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .humanizer-ai-popup-body {
+    max-height: calc(92vh - 84px);
+    padding-right: 2px;
+  }
+
+  .humanizer-ai-popup-header {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .humanizer-ai-popup-hint {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .humanizer-ai-button,
+  .humanizer-ai-popup-backdrop,
+  .humanizer-ai-popup,
+  .humanizer-ai-popup-header,
+  .humanizer-ai-popup-status-row,
+  .humanizer-ai-popup-result,
+  .humanizer-ai-status-dot.is-loading,
+  .humanizer-ai-popup-result.is-loading::after,
+  .humanizer-ai-popup-result.is-live-writing::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

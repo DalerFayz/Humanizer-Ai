@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Humanizer AI",
+  "version": "1.0.0",
+  "description": "Упрощает выделенный текст на странице через локальный AI backend.",
+  "permissions": [],
+  "host_permissions": [
+    "http://localhost:3000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
